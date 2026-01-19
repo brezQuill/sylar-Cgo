@@ -7,8 +7,8 @@
 
 #include <utility> // for std::pair
 #include "log.h"
-#include "config.h"
-#include "env.h"
+// #include "config.h"
+// #include "env.h"
 
 namespace sylar {
 
@@ -408,12 +408,7 @@ void StdoutLogAppender::log(LogEvent::ptr event) {
 
 std::string StdoutLogAppender::toYamlString() {
     MutexType::Lock lock(m_mutex);
-    YAML::Node node;
-    node["type"] = "StdoutLogAppender";
-    node["pattern"] = m_formatter->getPattern();
-    std::stringstream ss;
-    ss << node;
-    return ss.str();
+    return "StdoutLogAppender";
 }
 
 FileLogAppender::FileLogAppender(const std::string &file)
@@ -465,13 +460,7 @@ bool FileLogAppender::reopen() {
 
 std::string FileLogAppender::toYamlString() {
     MutexType::Lock lock(m_mutex);
-    YAML::Node node;
-    node["type"] = "FileLogAppender";
-    node["file"] = m_filename;
-    node["pattern"] = m_formatter ? m_formatter->getPattern() : m_defaultFormatter->getPattern();
-    std::stringstream ss;
-    ss << node;
-    return ss.str();
+    return "FileLogAppender: " + m_filename;
 }
 
 Logger::Logger(const std::string &name)
@@ -514,15 +503,7 @@ void Logger::log(LogEvent::ptr event) {
 
 std::string Logger::toYamlString() {
     MutexType::Lock lock(m_mutex);
-    YAML::Node node;
-    node["name"] = m_name;
-    node["level"] = LogLevel::ToString(m_level);
-    for(auto &i : m_appenders) {
-        node["appenders"].push_back(YAML::Load(i->toYamlString()));
-    }
-    std::stringstream ss;
-    ss << node;
-    return ss.str();
+    return "Logger: " + m_name;
 }
 
 LogEventWrap::LogEventWrap(Logger::ptr logger, LogEvent::ptr event)
@@ -568,13 +549,7 @@ void LoggerManager::init() {
 
 std::string LoggerManager::toYamlString() {
     MutexType::Lock lock(m_mutex);
-    YAML::Node node;
-    for(auto& i : m_loggers) {
-        node.push_back(YAML::Load(i.second->toYamlString()));
-    }
-    std::stringstream ss;
-    ss << node;
-    return ss.str();
+    return "LoggerManager";
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -582,6 +557,7 @@ std::string LoggerManager::toYamlString() {
 /**
  * @brief 日志输出器配置结构体定义
  */
+/*
 struct LogAppenderDefine {
     int type = 0; // 1 File, 2 Stdout
     std::string pattern;
@@ -591,10 +567,12 @@ struct LogAppenderDefine {
         return type == oth.type && pattern == oth.pattern && file == oth.file;
     }
 };
+*/
 
 /**
  * @brief 日志器配置结构体定义
  */
+/*
 struct LogDefine {
     std::string name;
     LogLevel::Level level = LogLevel::NOTSET;
@@ -686,7 +664,9 @@ public:
         return ss.str();
     }
 };
+*/
 
+/*
 sylar::ConfigVar<std::set<LogDefine>>::ptr g_log_defines = 
     sylar::Config::Lookup("logs", std::set<LogDefine>(), "logs config");
 
@@ -698,11 +678,11 @@ struct LogIniter {
                 auto it = old_value.find(i);
                 sylar::Logger::ptr logger;
                 if(it == old_value.end()) {
-                    // 新增logger
+                    //新增logger
                     logger = SYLAR_LOG_NAME(i.name);
                 } else {
                     if(!(i == *it)) {
-                        // 修改的logger
+                        //修改的logger
                         logger = SYLAR_LOG_NAME(i.name);
                     } else {
                         continue;
@@ -715,7 +695,7 @@ struct LogIniter {
                     if(a.type == 1) {
                         ap.reset(new FileLogAppender(a.file));
                     } else if(a.type == 2) {
-                        // 如果以daemon方式运行，则不需要创建终端appender
+                        //如果以daemon方式运行，则不需要创建终端appender
                         if(!sylar::EnvMgr::GetInstance()->has("d")) {
                             ap.reset(new StdoutLogAppender);
                         } else {
@@ -731,7 +711,7 @@ struct LogIniter {
                 }
             }
 
-            // 以配置文件为主，如果程序里定义了配置文件中未定义的logger，那么把程序里定义的logger设置成无效
+            //以配置文件为主，如果程序里定义了配置文件中未定义的logger，那么把程序里定义的logger设置成无效
             for(auto &i : old_value) {
                 auto it = new_value.find(i);
                 if(it == new_value.end()) {
@@ -747,6 +727,7 @@ struct LogIniter {
 //在main函数之前注册配置更改的回调函数
 //用于在更新配置时将log相关的配置加载到Config
 static LogIniter __log_init;
+*/
 
 ///////////////////////////////////////////////////////////////////////////////
 

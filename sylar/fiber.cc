@@ -7,7 +7,7 @@
 
 #include <atomic>
 #include "fiber.h"
-#include "config.h"
+// #include "config.h"
 #include "log.h"
 #include "macro.h"
 #include "scheduler.h"
@@ -27,8 +27,8 @@ static thread_local Fiber *t_fiber = nullptr;
 static thread_local Fiber::ptr t_thread_fiber = nullptr;
 
 //协程栈大小，可通过配置文件获取，默认128k
-static ConfigVar<uint32_t>::ptr g_fiber_stack_size =
-    Config::Lookup<uint32_t>("fiber.stack_size", 128 * 1024, "fiber stack size");
+static uint32_t g_fiber_stack_size = 128 * 1024;
+    // Config::Lookup<uint32_t>("fiber.stack_size", 128 * 1024, "fiber stack size");
 
 /**
  * @brief malloc栈内存分配器
@@ -88,7 +88,7 @@ Fiber::Fiber(std::function<void()> cb, size_t stacksize, bool run_in_scheduler)
     , m_cb(cb)
     , m_runInScheduler(run_in_scheduler) {
     ++s_fiber_count;
-    m_stacksize = stacksize ? stacksize : g_fiber_stack_size->getValue();
+    m_stacksize = stacksize ? stacksize : g_fiber_stack_size;
     m_stack     = StackAllocator::Alloc(m_stacksize);
 
     if (getcontext(&m_ctx)) {

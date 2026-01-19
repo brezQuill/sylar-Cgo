@@ -31,8 +31,6 @@ set(LIB_SRC
     sylar/log.cpp
     sylar/util.cpp
     sylar/mutex.cc
-    sylar/env.cc
-    sylar/config.cc
     sylar/thread.cc
     sylar/fiber.cc
     sylar/scheduler.cc
@@ -40,22 +38,7 @@ set(LIB_SRC
     sylar/timer.cc
     sylar/fd_manager.cc
     sylar/hook.cc
-    sylar/address.cc 
-    sylar/socket.cc 
-    sylar/bytearray.cc 
-    sylar/tcp_server.cc 
-    sylar/http/http-parser/http_parser.c 
-    sylar/http/http.cc
-    sylar/http/http_parser.cc 
-    sylar/stream.cc 
-    sylar/streams/socket_stream.cc
-    sylar/http/http_session.cc 
-    sylar/http/servlet.cc
-    sylar/http/http_server.cc 
-    sylar/uri.cc 
     sylar/cgo.cc
-    sylar/http/http_connection.cc 
-    sylar/daemon.cc 
     )
 
 add_library(sylar SHARED ${LIB_SRC})
@@ -65,32 +48,9 @@ set(LIBS
     sylar
     pthread
     dl
-    yaml-cpp
 )
 
 if(BUILD_TEST)
-sylar_add_executable(test_log "tests/test_log.cpp" sylar "${LIBS}")
-sylar_add_executable(test_util "tests/test_util.cpp" sylar "${LIBS}")
-sylar_add_executable(test_env "tests/test_env.cc" sylar "${LIBS}")
-sylar_add_executable(test_config "tests/test_config.cc" sylar "${LIBS}")
-sylar_add_executable(test_thread "tests/test_thread.cc" sylar "${LIBS}")
-sylar_add_executable(test_fiber "tests/test_fiber.cc" sylar "${LIBS}")
-sylar_add_executable(test_fiber2 "tests/test_fiber2.cc" sylar "${LIBS}")
-sylar_add_executable(test_scheduler "tests/test_scheduler.cc" sylar "${LIBS}")
-sylar_add_executable(test_iomanager "tests/test_iomanager.cc" sylar "${LIBS}")
-sylar_add_executable(test_timer "tests/test_timer.cc" sylar "${LIBS}")
-sylar_add_executable(test_hook "tests/test_hook.cc" sylar "${LIBS}")
-sylar_add_executable(test_address "tests/test_address.cc" sylar "${LIBS}")
-sylar_add_executable(test_socket_tcp_server "tests/test_socket_tcp_server.cc" sylar "${LIBS}")
-sylar_add_executable(test_socket_tcp_client "tests/test_socket_tcp_client.cc" sylar "${LIBS}")
-sylar_add_executable(test_bytearray "tests/test_bytearray.cc" sylar "${LIBS}")
-sylar_add_executable(test_tcp_server "tests/test_tcp_server.cc" sylar "${LIBS}")
-sylar_add_executable(test_http "tests/test_http.cc" sylar "${LIBS}")
-sylar_add_executable(test_http_parser "tests/test_http_parser.cc" sylar "${LIBS}")
-sylar_add_executable(test_http_server "tests/test_http_server.cc" sylar "${LIBS}")
-sylar_add_executable(test_uri "tests/test_uri.cc" sylar "${LIBS}")
-sylar_add_executable(test_http_connection "tests/test_http_connection.cc" sylar "${LIBS}")
-sylar_add_executable(test_daemon "tests/test_daemon.cc" sylar "${LIBS}")
 sylar_add_executable(test_cgo "tests/test_cgo.cc" sylar "${LIBS}")
 endif()
 

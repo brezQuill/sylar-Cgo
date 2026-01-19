@@ -1,7 +1,7 @@
 #include "hook.h"
 #include <dlfcn.h>
 
-#include "config.h"
+// #include "config.h"
 #include "log.h"
 #include "fiber.h"
 #include "iomanager.h"
@@ -11,8 +11,8 @@
 sylar::Logger::ptr g_logger = SYLAR_LOG_NAME("system");
 namespace sylar {
 
-static sylar::ConfigVar<int>::ptr g_tcp_connect_timeout =
-    sylar::Config::Lookup("tcp.connect.timeout", 5000, "tcp connect timeout");
+static int g_tcp_connect_timeout = 5000;
+    // sylar::Config::Lookup("tcp.connect.timeout", 5000, "tcp connect timeout");
 
 static thread_local bool t_hook_enable = false;
 
@@ -53,13 +53,13 @@ static uint64_t s_connect_timeout = -1;
 struct _HookIniter {
     _HookIniter() {
         hook_init();
-        s_connect_timeout = g_tcp_connect_timeout->getValue();
+        s_connect_timeout = g_tcp_connect_timeout;
 
-        g_tcp_connect_timeout->addListener([](const int& old_value, const int& new_value){
-                SYLAR_LOG_INFO(g_logger) << "tcp connect timeout changed from "
-                                         << old_value << " to " << new_value;
-                s_connect_timeout = new_value;
-        });
+        // g_tcp_connect_timeout->addListener([](const int& old_value, const int& new_value){
+        //         SYLAR_LOG_INFO(g_logger) << "tcp connect timeout changed from "
+        //                                  << old_value << " to " << new_value;
+        //         s_connect_timeout = new_value;
+        // });
     }
 };
 
